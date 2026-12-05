@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Анкета отправлена</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f7f3f0;
+      color: #2d2a28;
+      padding: 16px;
+    }
+    .card {
+      max-width: 560px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 12px 35px rgba(0,0,0,.08);
+      text-align: center;
+    }
+    h1 { margin-top: 0; }
+    a {
+      display: inline-block;
+      margin-top: 18px;
+      color: #b45f3c;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Спасибо!</h1>
+    <p>Анкета отправлена. Мы свяжемся с вами после рассмотрения заявки.</p>
+    <a href="{{ url_for('index') }}">Заполнить ещё одну анкету</a>
+  </main>
+</body>
+</html>

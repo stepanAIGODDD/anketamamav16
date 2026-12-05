@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Анкета мамы для участия</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f7f3f0;
+      color: #2d2a28;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 12px 35px rgba(0,0,0,.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 28px;
+    }
+    p.lead {
+      color: #666;
+      margin-bottom: 24px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin: 16px 0 6px;
+    }
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #ddd5cf;
+      border-radius: 10px;
+      font: inherit;
+      background: #fff;
+    }
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+    .checkbox {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-top: 18px;
+      font-weight: 400;
+      color: #555;
+    }
+    .checkbox input {
+      margin-top: 3px;
+    }
+    button {
+      margin-top: 22px;
+      width: 100%;
+      padding: 14px 18px;
+      border: 0;
+      border-radius: 12px;
+      background: #b45f3c;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #9d4f30;
+    }
+    .flash {
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      background: #fde8e8;
+      color: #8a1f1f;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <h1>Анкета мамы для участия</h1>
+      <p class="lead">
+        Заполните короткую анкету. Мы свяжемся с вами после рассмотрения заявки.
+      </p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="flash">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+
+      <form method="post" action="{{ url_for('submit') }}">
+        <label for="full_name">ФИО мамы *</label>
+        <input id="full_name" name="full_name" type="text" required
+               placeholder="Иванова Анна Сергеевна">
+
+        <label for="phone">Телефон *</label>
+        <input id="phone" name="phone" type="tel" required
+               placeholder="+7 999 123-45-67">
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email"
+               placeholder="anna@example.com">
+
+        <label for="city">Город</label>
+        <input id="city" name="city" type="text"
+               placeholder="Москва">
+
+        <label for="child_age">Возраст ребёнка / детей</label>
+        <input id="child_age" name="child_age" type="text"
+               placeholder="Например, 3 года и 7 лет">
+
+        <label for="about">О себе и почему хотите участвовать</label>
+        <textarea id="about" name="about"
+                  placeholder="Коротко расскажите о себе"></textarea>
+
+        <label class="checkbox">
+          <input type="checkbox" name="consent" value="1" required>
+          <span>
+            Я согласна на обработку персональных данных для рассмотрения заявки.
+          </span>
+        </label>
+
+        <button type="submit">Отправить анкету</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

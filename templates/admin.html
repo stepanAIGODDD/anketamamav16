@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявки — Анкета мамы</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f7f3f0;
+      color: #2d2a28;
+      padding: 24px;
+    }
+    h1 { margin-top: 0; }
+    .table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 12px 35px rgba(0,0,0,.08);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+    }
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #eee7e2;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+    th {
+      background: #faf6f3;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: #7a6f68;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .empty {
+      padding: 24px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <h1>Заявки мам</h1>
+
+  {% if applications %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Дата</th>
+            <th>ФИО</th>
+            <th>Телефон</th>
+            <th>Email</th>
+            <th>Город</th>
+            <th>Дети</th>
+            <th>О себе</th>
+            <th>Согласие</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in applications %}
+            <tr>
+              <td>{{ row["id"] }}</td>
+              <td>{{ row["created_at"] }}</td>
+              <td>{{ row["full_name"] }}</td>
+              <td>{{ row["phone"] }}</td>
+              <td>{{ row["email"] or "—" }}</td>
+              <td>{{ row["city"] or "—" }}</td>
+              <td>{{ row["child_age"] or "—" }}</td>
+              <td>{{ row["about"] or "—" }}</td>
+              <td>{{ "Да" if row["consent"] else "Нет" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="table-wrap">
+      <div class="empty">Пока нет заявок.</div>
+    </div>
+  {% endif %}
+</body>
+</html>
